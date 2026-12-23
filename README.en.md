@@ -103,7 +103,8 @@ Output lands in `ComfyUI/output/voiceclone/` as `{timestamp}_{taskId}.wav` (or t
 | Symptom | Cause | Fix |
 |---|---|---|
 | `sign invalid` / membership expired | Wrong key or expired plan | Get a new key from the provider's developer console |
-| `code=1001` | Over 10,000 chars in one call | Turn on `auto_split` |
+| `内容长度不能超过…` (`code=7`) | Over 10,000 bytes in one call (about 3,300 Chinese characters) | Turn on `auto_split` |
+| `code=1001` | Monthly character quota used up | Top up your quota and re-run; finished segments are skipped |
 | "language not supported" | `target_speech` outside the enum | Pick "auto / omit" and set `style` to dialect & multilingual |
 | Nodes not found | Wrong folder depth or no restart | Confirm `custom_nodes/comfyui-voiceclone-tts/`, restart ComfyUI |
 | Node produces nothing | No output node attached | Attach PreviewAudio / SaveAudio, or use One-Click (already an output node) |
